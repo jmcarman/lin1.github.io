@@ -1,9 +1,9 @@
 ---
-title: Lab 6 - File Transfer and Sending Email Messages
-description: File Transfer and Sending Email Messages
+title: Lab 6 - Transferring Files
+description: Transferring File
 ---
 
-# Lab 6: File Transfer and Sending Email Messages
+# Lab 6: Transferring File
 
 ## Main Objectives
 
@@ -11,7 +11,6 @@ description: File Transfer and Sending Email Messages
 - Securely **copy** files between Unix/Linux servers using the **scp** command
 - Securely **transfer** copies of files between Unix/Linux servers using the **sftp** command
 - Use the **ssh** command to run and view commands on a **remote computer** from a **local computer**.
-- Use the **mail** command to send email with **file attachments** to your Seneca email account
 
 ## Tutorial Reference Material
 
@@ -23,13 +22,11 @@ description: File Transfer and Sending Email Messages
 
 - [Secure Copy](https://en.wikipedia.org/wiki/Secure_copy)
 - [Secure File Transfer Protocol](https://en.wikipedia.org/wiki/SSH_File_Transfer_Protocol)
-- [Email](<https://en.wikipedia.org/wiki/Mail_(Unix)>)
 
 **File Transfer Commands:**
 
 - [scp](http://man7.org/linux/man-pages/man1/scp.1.html)
 - [sftp](http://man7.org/linux/man-pages/man1/sftp.1.html)
-- [mail](https://man.openbsd.org/mail)
 
 ## Key Concepts
 
@@ -48,10 +45,10 @@ The **ssh** command can be used to run and view commands on **remote computer** 
 _Command Usage:_
 
 ```bash
-ssh username@matrix.senecapolytechnic.ca ls -l
+ssh username@hostname ls -l
 ```
 
-You will be prompted for your Matrix account password, then the contents of your home directory in your remote Matrix account will be displayed on your local computer's terminal.
+You will be prompted for your account password, then the contents of your home directory in your remote account will be displayed on your local computer's terminal.
 
 ### Secure Copy (scp)
 
@@ -64,15 +61,15 @@ The **scp** Unix/Linux command is used to securely copy files between Unix/Linux
 _Command Usage:_
 
 ```bash
-scp local.file username@host:destination-pathname
+scp local.file username@hostname:destination-pathname
 ```
 
 ```bash
-scp local.file username@host:
+scp local.file username@hostname:
 ```
 
 ```bash
-scp user@host:file-pathname local-pathname
+scp user@hostname:file-pathname local-pathname
 ```
 
 The most common **mistake** that students make is forgetting to add the **colon** character ":" after the remote hostname.
@@ -104,7 +101,7 @@ Although it is important to know how to use the **sftp** command for _quizzes, m
 
 
 If you installed the graphical **Secure Shell Client** application in your Windows computer from performing, you can use this application to transfer files between your computer and your Matrix account by graphically **navigating, selecting** and **dragging** files between computers.
--->
+
 
 ### Sending Emails with File Attachment (mail)
 
@@ -133,7 +130,8 @@ You can use the **mail** command in Matrix to send email messages to other email
 
 ![Mail Diagram 2](/img/Mail-diagram-2.png)
 
-Viewing email with file attachment in **Seneca email account**.
+Viewing email with file attachment in **email account**.
+-->
 
 ## Investigation 1: File Transfer (Secure Copy)
 
@@ -465,6 +463,9 @@ get thefile.txt
 
     - In the next investigation, you will learn an alternative way to transfer a file to another computer server by sending an **e-mail message with an attached file**.
 
+29. After completing this INVESTIGATION, perform the _Linux Practice Questions_ section below.
+
+<!--
 ## Investigation 3: File Transfer (Email)
 
 The **Matrix** server is also an **email server** that can allow you to **send** emails messages to other email accounts.
@@ -568,8 +569,7 @@ mail -s "Fully non-interactive e-mail with attachment." -a ~/remote/myfile.txt y
 19. Notice the order of options in the command's syntax. The destination e-mail address **must be the last option _before_ the redirect**.
 
 20. Check your inbox and confirm you've received this last message.
-
-21. After completing this INVESTIGATION, perform the _Linux Practice Questions_ section below.
+-->
 
 ## Linux Practice Questions
 
@@ -579,15 +579,14 @@ Your instructor may take-up these questions during class. It is up to the studen
 
 **Review Questions:**
 
-1. Write a Linux command to copy a file in the current directory called **mytext.txt** from your Matrix account to your account called **user1** on the Linux server domain name called **tech.myserver.com** to that user’s home directory.
+1. Write a Linux command to copy a file in the current directory called **mytext.txt** from your Matrix account to your account called **user1** on the Linux server with an IP address of **192.168.0.1** to that user’s home directory.
 2. Write a Linux command similar to the previous question, but rename the file on the remote Linux server to **yourtext.txt**
 3. Write a Linux command to copy a file called **~/project/linux.txt** to the remote server called **linux.techie.org** (your username for this remote server is the same username for your local server).
-4. Write a Linux command to connect to the username **saulm** for the server domain name **tux.senecac.on.ca** to transfer files between Linux servers.
+4. Write a Linux command to connect to the username **saulm** for the server with an IP address at **192.168.0.1** to transfer files between Linux servers.
 5. Assuming that you are connected to that server in _question #4_. What is the sftp command to display your current working directory on your local server?
 6. Assuming that you are connected to that server in _question #4_. What is the sftp command to view files in your local server? What is the sftp command to view files in your remote server?
 7. Assuming that you are connected to that server in _question #4_. What is the sftp command to download the file answers.txt from the current directory of your remote server?
 8. Assuming that you are connected to that server in _question #4_. What is the sftp command to upload the file questions.txt from your local server to the **~/documents/tests** directory on your remote server?
 9. Assuming that you are connected to that server in _question #4_. What is the sftp command to quit your current session?
-10. Write a Linux command to send the attached file **message.txt** to the email address **murray.saul@senecapolytechnic.ca** with the subject line: **Important Message**
-11. Create a **table** listing each Linux command, useful options and command purpose for the following Linux commands: **scp , sftp , mail**.
-12. Create a **table** listing each **sftp command** and it's purpose.
+10. Create a **table** listing each Linux command, useful options and command purpose for the following Linux commands: **scp , sftp , mail**.
+11. Create a **table** listing each **sftp command** and it's purpose.
